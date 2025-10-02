@@ -1,9 +1,8 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:my_app/CCS.dart';
-import 'package:my_app/COA.dart';
-import 'package:my_app/COE.dart';
-import 'package:my_app/homepage.dart';
-
+import 'package:my_app/About.dart';
+import 'package:my_app/Homepage%20of%20Coffee.dart';
+import 'package:my_app/Homepage.dart';
 
 class MainNavigationPage extends StatefulWidget {
   @override
@@ -15,23 +14,21 @@ class _MainNavigationPageState extends State {
   PageController _pageController = PageController(initialPage: 2);
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: PageView(
-          controller: _pageController,
-          children: [
-            homepage(),
-            CCS(),
-            COA(),
-            COE(),
-          ],
-          onPageChanged: (index) {
-            setState(() {
-              _selectedIndex = index;
-            });
-          },
-      ),
-      bottomNavigationBar: BottomNavigationBar(
+    Widget build(BuildContext context) {
+      return Scaffold(
+        body: PageView(
+            controller: _pageController,
+            children: [
+              Homepage(),
+              About(),
+            ],
+            onPageChanged: (index) {
+              setState(() {
+                _selectedIndex = index;
+              });
+            },
+        ),
+        bottomNavigationBar: BottomNavigationBar(
           type: BottomNavigationBarType.fixed,
           currentIndex: _selectedIndex,
           onTap: _onTabTapped,
@@ -40,24 +37,22 @@ class _MainNavigationPageState extends State {
           elevation: 8.0,
           backgroundColor: Colors.white,
           items: [
-            BottomNavigationBarItem(icon: Icon(Icons.home), label: 'homepage'),
-            BottomNavigationBarItem(icon: Icon(Icons.work), label: 'CCS'),
-            BottomNavigationBarItem(icon: Icon(Icons.work), label: 'COA'),
-            BottomNavigationBarItem(icon: Icon(Icons.work), label: 'COE'),
-
+            BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Homepage'),
+            BottomNavigationBarItem(icon: Icon(Icons.work), label: 'About'),
           ],
 
-      ),
-    );
+        ),
+      );
   }
+
   void _onTabTapped(int index){
     setState(() {
       _selectedIndex = index;
     });
     _pageController.animateToPage(
-      index,
-      duration: Duration(milliseconds: 300),
-      curve: Curves.easeInOut
+        index,
+        duration: Duration(milliseconds: 300),
+        curve: Curves.easeInOut
     );
   }
   @override
